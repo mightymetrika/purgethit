@@ -1,0 +1,105 @@
+{
+  "roots": [],
+  "excludedPaths": [],
+  "excludedDirectoryNames": [
+    ".git",
+    ".hg",
+    ".svn",
+    ".ssh",
+    ".aws",
+    ".azure",
+    ".gnupg",
+    ".kube",
+    "raw",
+    "raw_data",
+    "raw-data",
+    "data_raw",
+    "data-raw",
+    "credentials",
+    "secrets",
+    "client-data",
+    "client_data",
+    "$Recycle.Bin",
+    "System Volume Information",
+    ".purgethit",
+    "OneDrive",
+    "Dropbox",
+    "Google Drive",
+    "raw data",
+    "data raw",
+    "data",
+    "datasets",
+    "research-data",
+    "research_data",
+    "client data"
+  ],
+  "excludedFilePatterns": [
+    "^\\.env(?:\\.|$)",
+    "^\\.npmrc$",
+    "^\\.pypirc$",
+    "^\\.Renviron(?:\\.|$)",
+    "^\\.Rhistory$",
+    "^\\.netrc$",
+    "^id_(?:rsa|ed25519|ecdsa|dsa)(?:\\.|$)",
+    "(?:credential|secret|password|private[_-]?key|token)",
+    "\\.(?:pem|pfx|p12|key|kdbx|sqlite|sqlite3|db|mdb|accdb|rds|rdata|sav|dta|sas7bdat|parquet)$",
+    "\\.(?:sqlite|sqlite3|db)(?:-wal|-shm|-journal)$"
+  ],
+  "classificationRules": [
+    {
+      "id": "llm-acceptance",
+      "category": "Workflow acceptance evidence",
+      "pattern": "^(?:BlindStats|OpenPayables)[_-].*(?:Acceptance|UI[_-]Audit|Closeout)"
+    },
+    {
+      "id": "llm-patch",
+      "category": "Workflow implementation artifact",
+      "pattern": "^(?:BlindStats|OpenPayables)[_-]"
+    },
+    {
+      "id": "llm-pasted",
+      "category": "Pasted text or execution log",
+      "pattern": "^(?:Pasted text|execution[_ -]?log)(?:[(_ .-]|$)"
+    },
+    {
+      "id": "repo-export",
+      "category": "Repository export candidate",
+      "pattern": "^[a-z0-9][a-z0-9-]*-.+-[0-9a-f]{7,40}(?:\\s*\\(\\d+\\))*\\.(?:txt|zip)$"
+    },
+    {
+      "id": "dependency",
+      "category": "Development dependency candidate",
+      "pattern": "^(?:node_modules|\\.venv|venv)$"
+    },
+    {
+      "id": "build",
+      "category": "Build or analysis cache candidate",
+      "pattern": "^(?:\\.next|dist|coverage|__pycache__|[^.]+_cache|[^.]+\\.Rcheck)$"
+    },
+    {
+      "id": "numbered-copy",
+      "category": "Numbered download candidate",
+      "pattern": "\\s*\\(\\d+\\)(?:\\.[^.]+)?$"
+    },
+    {
+      "id": "installer",
+      "category": "Installer candidate",
+      "pattern": "\\.(?:msi|msix|exe|msixbundle)$"
+    },
+    {
+      "id": "archive",
+      "category": "Archive candidate",
+      "pattern": "\\.(?:zip|7z|rar|tgz|tar|gz)$"
+    },
+    {
+      "id": "script",
+      "category": "Script candidate",
+      "pattern": "\\.(?:ps1|psm1|bat|cmd)$"
+    },
+    {
+      "id": "partial-download",
+      "category": "Incomplete download candidate",
+      "pattern": "\\.(?:crdownload|part|partial)$"
+    }
+  ]
+}

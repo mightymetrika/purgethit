@@ -1,0 +1,9 @@
+{
+  "roots": [],
+  "excludedPaths": [],
+  "excludedDirectoryNames": ["confidential", "private-client-work"],
+  "excludedFilePatterns": [],
+  "classificationRules": [
+    {"id":"my-workflow", "category":"My workflow artifact", "pattern":"^MyProject[_-]"}
+  ]
+}
