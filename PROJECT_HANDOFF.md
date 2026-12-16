@@ -1,13 +1,9 @@
-# Purgeth It - project handoff
+# Purgeth It - v0.2.0 release handoff
 
-## 2026-12-14 - v0.1.0 local acceptance and release checkpoint
+Release date: 2026-12-15. Public repository: mightymetrika/purgethit. Prior published baseline: `6f32b86f5e13d5f0b98909260639cae4e64b1b61`.
 
-Project: mightymetrika/purgethit, MIT, inspired by John 15:2 (KJV). Windows PowerShell 5.1 first; local-first, evidence-based cleanup, general storage management and workflow artifact lifecycle management.
+The v0.2.0 candidate passed 192 Windows PowerShell 5.1 assertions before publication preparation. Real acceptance verified batch quarantine, individual file restoration, permanent removal of 22 duplicate payloads (102.41 MiB logical size), mixed file/folder quarantine and directory restoration. Normal desktop shortcut startup was verified. No physical disk-space measurement was performed. See `docs/release-v02.md` for scope and limitations.
 
-Initial candidate archive SHA-256: a048b564a1725a8da5d90dcda2a09b11da0ce743ef4e99dfe52d526aaa08f41d. User-reported Windows PowerShell 5.1 acceptance: all four source files parsed, 20/20 synthetic assertions passed, real Downloads scan completed with no hash failures, local HTML report opened. No scanned files were moved or deleted. Detailed real scan results and paths remain private and are not included here.
+Publication preparation generalizes owner-specific checks, keeps personal exclusions local, reconciles historical documentation and reruns all synthetic tests (194 expected assertions). Publication is gated by exact source verification, public GitHub identity, explicit source allowlist, fast-forward branch synchronization and release/tag verification. No local inventory, preferences, exclusion rules, quarantine records or real filenames belong in Git. Original local historical documents are preserved outside the tracked source set.
 
-Publication preparation: the repository-export naming heuristic is generalized to avoid embedding a private account name. It remains a classification only, not evidence of disposability. Two synthetic regression assertions exercise the generalized rule; closeout script requires all 22 assertions and source parsing to pass before committing and publishing. No scanner or reporting engine changes. This commit is intended as the v0.1.0 release baseline; remote publication is verified separately by the closeout script, not asserted by this document.
-
-Current scope: read-only fixed-local-drive scanner with explicit roots, conservative exclusions, bounded regex classification, same-size SHA-256 hashing, metadata rechecks, JSON/CSV/HTML reports and synthetic tests. No actual disk reclaim estimate, Git/ZIP verification, automated cleanup, quarantine, or AI yet. Local configuration and reports remain Git-ignored. Naming exclusions are not comprehensive protection for sensitive material.
-
-Next: v0.2.0 recoverable cleanup and safety hierarchy, as defined in docs/roadmap.md. Functional native Windows Forms dashboard, safest-files batch action, deterministic eligibility and revalidation, managed quarantine, restoration and local history. Preserve existing read-only behavior. No database; use local versioned JSON preferences and local records. Do not weaken protection based on repeated user approvals. Begin on a separate development branch after v0.1.0 publication is verified. No changes to other projects.
+The feature scope is frozen for v0.2.0. Next: use the utility regularly and prioritize evidence-driven improvements to actionable candidates, performance and safe folder storage reclamation. No separate category-specific cleanup workflows. Maintain the distinction between advisory risk and executable recommendations. Never weaken protection for convenience.

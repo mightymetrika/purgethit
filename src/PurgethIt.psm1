@@ -166,7 +166,7 @@ function Get-ByteSum {
 function Invoke-PurgethItScan {
     [CmdletBinding()]
     param([string[]]$Root, [Parameter(Mandatory)][string]$DefaultConfigPath, [string]$ConfigPath, [Parameter(Mandatory)][string]$ReportDirectory, [switch]$NoHash)
-    if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) { throw 'Purgeth It v0.1 supports Windows only.' }
+    if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) { throw 'Purgeth It supports Windows only.' }
     $started = [DateTime]::UtcNow
     $config = Get-PurgethConfig $DefaultConfigPath $ConfigPath
     $protected = @((Get-DefaultProtectedPaths); $(foreach ($p in $config.excludedPaths) { ConvertTo-LocalPath $p }))
@@ -243,7 +243,7 @@ function Invoke-PurgethItScan {
     [long]$nominal = 0
     foreach ($d in $dups) { $nominal += $d.NominalDuplicateBytes }
     $summary = [pscustomobject]@{
-        Version='0.1.0'; StartedUtc=$started.ToString('o'); FinishedUtc=[DateTime]::UtcNow.ToString('o'); Roots=@($roots.ToArray())
+        Version='0.2.0'; StartedUtc=$started.ToString('o'); FinishedUtc=[DateTime]::UtcNow.ToString('o'); Roots=@($roots.ToArray())
         FileCount=$files.Count; LogicalBytes=(Get-ByteSum $files); SkippedCount=$skips.Count
         HashEnabled=(-not $NoHash); HashVerifiedCount=@($files | Where-Object HashStatus -eq 'Verified').Count
         HashFailedCount=@($files | Where-Object HashStatus -eq 'ChangedOrUnreadable').Count
@@ -256,4 +256,12 @@ function Invoke-PurgethItScan {
 }
 
 . (Join-Path $PSScriptRoot 'Reporting.ps1')
-Export-ModuleMember -Function Invoke-PurgethItScan
+. (Join-Path $PSScriptRoot 'Cleanup.ps1')
+. (Join-Path $PSScriptRoot 'InstallerReview.ps1')
+. (Join-Path $PSScriptRoot 'ArchiveReview.ps1')
+. (Join-Path $PSScriptRoot 'RiskReview.ps1')
+. (Join-Path $PSScriptRoot 'FolderCleanup.ps1')
+. (Join-Path $PSScriptRoot 'UnifiedCleanup.ps1')
+. (Join-Path $PSScriptRoot 'StorageReclamation.ps1')
+. (Join-Path $PSScriptRoot 'ReportHousekeeping.ps1')
+Export-ModuleMember -Function Invoke-PurgethItScan, Get-SafestPlan, Invoke-SafestCleanup, Get-CleanupHistory, Restore-CleanupFile, Get-CleanupPreferences, Set-CleanupPreferences, Get-InstallerReviewPlan, Invoke-ReviewedInstallerCleanup, Get-ArchiveFolderReview, Get-UnifiedCleanupPlan, Invoke-UnifiedCleanup, Invoke-QuarantineReclamation, Complete-DashboardReport
